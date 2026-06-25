@@ -55,6 +55,14 @@ class ManagesAuthenticationTest extends TestCase
         $this->assertSame('ya29.access', $token->accessToken);
         $this->assertSame('1//refresh', $token->refreshToken);
         $this->assertSame('https://oauth2.googleapis.com/token', $this->lastRequestUri());
+        $this->assertSame('application/x-www-form-urlencoded', $this->lastRequestContentType());
+
+        $form = $this->lastRequestForm();
+        $this->assertSame('client-id', $form['client_id']);
+        $this->assertSame('client-secret', $form['client_secret']);
+        $this->assertSame('the-code', $form['code']);
+        $this->assertSame('https://example.test/callback', $form['redirect_uri']);
+        $this->assertSame('authorization_code', $form['grant_type']);
     }
 
     #[Test]
@@ -74,5 +82,10 @@ class ManagesAuthenticationTest extends TestCase
         $this->assertSame('ya29.new', $token->accessToken);
         $this->assertNull($token->refreshToken);
         $this->assertSame('https://oauth2.googleapis.com/token', $this->lastRequestUri());
+        $this->assertSame('application/x-www-form-urlencoded', $this->lastRequestContentType());
+
+        $form = $this->lastRequestForm();
+        $this->assertSame('refresh_token', $form['grant_type']);
+        $this->assertSame('1//refresh', $form['refresh_token']);
     }
 }

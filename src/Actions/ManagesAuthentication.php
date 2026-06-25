@@ -38,7 +38,7 @@ class ManagesAuthentication extends GoogleCalendarManager
      */
     public function exchangeToken(string $code): TokenResponse
     {
-        return TokenResponse::fromArray($this->post('https://oauth2.googleapis.com/token', [
+        return TokenResponse::fromArray($this->postForm('https://oauth2.googleapis.com/token', [
             'client_id' => $this->clientId,
             'client_secret' => $this->clientSecret,
             'code' => $code,
@@ -57,7 +57,7 @@ class ManagesAuthentication extends GoogleCalendarManager
      */
     public function refreshToken(string $refreshToken): TokenResponse
     {
-        return TokenResponse::fromArray($this->post('https://oauth2.googleapis.com/token', [
+        return TokenResponse::fromArray($this->postForm('https://oauth2.googleapis.com/token', [
             'client_id' => $this->clientId,
             'client_secret' => $this->clientSecret,
             'grant_type' => 'refresh_token',
